@@ -1,57 +1,121 @@
-# Go Agent Framework
+# 🤖 Go Agent Framework
 
-一个用Go语言开发的类似LangChain的Agent框架，提供了完整的Agent系统，包括工具调用、记忆管理、链式处理和提示模板等功能。
+一个用Go语言开发的智能Agent框架，提供了完整的Agent系统，包括工具调用、记忆管理、链式处理和ReAct推理模式等功能。该项目受到LangChain启发，旨在为Go开发者提供强大而易用的AI Agent开发工具。
 
-## 特性
+## ✨ 核心特性
 
-- 🤖 **多种Agent类型**: 聊天Agent、数学Agent、天气Agent、ReAct Agent等
-- 🛠️ **工具系统**: 可扩展的工具接口和工具管理器
-- 🧠 **记忆管理**: 多种记忆类型（缓冲区、窗口、摘要）
-- 🔗 **链式处理**: 顺序链、并行链、条件链
-- 📝 **提示模板**: 灵活的提示模板系统，支持ReAct模式
-- 🔄 **LLM集成**: 支持多种LLM接口
-- 🧪 **完整测试**: 包含单元测试和集成测试
+- 🧠 **智能Agent系统**: 支持多种Agent类型，包括聊天、数学、天气、ReAct等
+- 🛠️ **可扩展工具系统**: 内置计算器、天气查询等工具，支持自定义工具开发
+- 💾 **多种记忆管理**: 缓冲区记忆、窗口记忆、摘要记忆等多种记忆类型
+- 🔗 **链式处理架构**: 顺序链、并行链、条件链等灵活的处理方式
+- 🎯 **ReAct推理模式**: 基于思考-行动-观察循环的智能推理
+- 📝 **灵活提示模板**: 支持字符串模板、聊天模板、ReAct模板等
+- 🔄 **LLM集成**: 支持多种大语言模型接口
+- 🧪 **完整测试覆盖**: 包含单元测试和集成测试
+- 🚀 **终端交互界面**: 提供友好的命令行交互体验
 
-## 项目结构
+## 📁 项目结构
 
 ```
 agents/
-├── agents/           # 核心包
-│   ├── agent.go      # Agent核心接口和基础实现
-│   ├── tool.go       # 工具系统
-│   ├── memory.go     # 记忆管理系统
-│   ├── chain.go      # 链式处理系统
-│   ├── prompt.go     # 提示模板系统
-│   ├── llm.go        # LLM接口和实现
-│   ├── examples.go   # 示例Agent实现
-│   └── *_test.go     # 测试文件
-├── cmd/
-│   └── main.go       # 演示程序
-├── go.mod            # Go模块文件
-└── README.md         # 项目文档
+├── cmd/                    # 主程序入口
+│   └── main.go            # 终端交互程序
+├── core/                  # 核心接口定义
+│   ├── agent.go          # Agent核心接口和基础实现
+│   ├── interfaces.go     # 核心接口定义
+│   └── message.go        # 消息结构定义
+├── examples/             # 示例实现
+│   └── react_agent.go    # ReAct Agent示例
+├── chains/               # 链式处理系统
+│   ├── chain.go         # 链式处理器实现
+│   ├── chain_factory.go # 链工厂
+│   └── llm_adapter.go   # LLM适配器
+├── tools/               # 工具系统
+│   └── tool.go         # 工具接口和实现
+├── memory/             # 记忆管理系统
+│   └── memory.go       # 记忆管理实现
+├── llm/                # 大语言模型
+│   └── llm.go          # LLM接口和实现
+├── prompts/            # 提示模板系统
+│   └── prompt.go       # 提示模板实现
+├── logger/             # 日志系统
+│   ├── logger.go       # 日志实现
+│   └── config.go       # 日志配置
+├── tests/              # 测试文件
+│   └── agent_test.go   # Agent测试
+├── go.mod              # Go模块文件
+└── README.md           # 项目文档
 ```
 
-## 快速开始
+## 🚀 快速开始
 
-### 1. 安装依赖
+### 1. 环境要求
+
+- Go 1.25.1 或更高版本
+- Git
+
+### 2. 安装和运行
 
 ```bash
+# 克隆项目
+git clone <repository-url>
+cd agents
+
+# 安装依赖
 go mod tidy
-```
 
-### 2. 运行演示
-
-```bash
+# 运行终端交互程序
 go run cmd/main.go
 ```
 
 ### 3. 运行测试
 
 ```bash
+# 运行所有测试
 go test ./...
+
+# 运行特定包的测试
+go test ./core
+go test ./tools
+go test ./memory
 ```
 
-## 核心组件
+## 🎯 使用示例
+
+### 基本使用
+
+运行程序后，您将看到一个友好的终端界面：
+
+```
+🤖 Go Agent 終端對話助手
+=====================================
+輸入 'exit' 或 'quit' 退出
+輸入 'help' 查看幫助信息
+輸入 'clear' 清空屏幕
+=====================================
+
+👤 您: 你好，请帮我计算2+3
+🤖 AI助手: 我来帮您计算2+3的结果。
+
+Action: calculator
+Action Input: {"expression": "2+3"}
+
+Observation: 2+3 = 5
+
+Final Answer: 2+3的结果是5。
+```
+
+### 可用命令
+
+- `help` - 显示帮助信息
+- `clear` - 清空屏幕
+- `status` - 显示Agent状态
+- `history` - 显示对话历史
+- `reset` - 重置Agent对话历史
+- `tools` - 显示可用工具
+- `exit` - 退出程序
+
+## 🏗️ 核心组件详解
 
 ### Agent接口
 
@@ -68,7 +132,7 @@ type Agent interface {
 
 ### 工具系统
 
-工具允许Agent执行特定任务：
+工具允许Agent执行特定任务，框架内置了多种实用工具：
 
 ```go
 type Tool interface {
@@ -79,9 +143,10 @@ type Tool interface {
 }
 ```
 
-示例工具：
-- `CalculatorTool`: 数学计算
-- `WeatherTool`: 天气查询
+**内置工具：**
+- `CalculatorTool`: 数学计算工具，支持四则运算和括号
+- `WeatherTool`: 天气查询工具，支持多个城市查询
+- `StarDescTool`: 明星资料查询工具（示例）
 
 ### 记忆管理
 
@@ -93,10 +158,12 @@ type Memory interface {
     GetMessages() []Message
     GetMessagesByRole(role string) []Message
     Clear() error
+    GetLastMessages(n int) []Message
+    SearchMessages(query string) []Message
 }
 ```
 
-支持的记忆类型：
+**支持的记忆类型：**
 - `ConversationBufferMemory`: 对话缓冲区记忆
 - `ConversationWindowMemory`: 对话窗口记忆
 - `ConversationSummaryMemory`: 对话摘要记忆
@@ -112,92 +179,28 @@ type Chain interface {
 }
 ```
 
-支持的链类型：
+**支持的链类型：**
 - `LLMChain`: 大语言模型链
 - `SequentialChain`: 顺序链
 - `ParallelChain`: 并行链
 - `ConditionalChain`: 条件链
 
-### 提示模板
+### ReAct推理模式
 
-灵活的提示模板系统：
+ReAct（Reasoning and Acting）是一种先进的推理模式，Agent通过以下循环来解决问题：
 
-```go
-type PromptTemplate interface {
-    Format(messages []Message) string
-    GetTemplate() string
-    SetTemplate(template string) error
-}
-```
+1. **思考（Thought）**: 分析当前情况和需要采取的行动
+2. **行动（Action）**: 选择合适的工具并执行
+3. **观察（Observation）**: 分析工具执行结果
+4. **重复**: 根据观察结果继续思考，直到得出最终答案
 
-支持的模板类型：
-- `StringPromptTemplate`: 字符串模板
-- `ChatPromptTemplate`: 聊天模板
-- `FewShotPromptTemplate`: 少样本模板
-
-## 使用示例
-
-### 创建简单的聊天Agent
-
-```go
-import "agents/agents"
-
-// 创建记忆管理器
-memory := agents.NewConversationBufferMemory(10)
-
-// 创建工具
-tools := []agents.Tool{
-    agents.NewCalculatorTool(),
-    agents.NewWeatherTool(),
-}
-
-// 创建LLM链
-factory := &agents.LLMFactory{}
-chain := factory.CreateLLMChain("chat-chain", agents.LLMChainConfig{
-    LLMConfig: agents.LLMConfig{
-        ModelName: "mock",
-    },
-    Tools: tools,
-})
-
-// 创建Agent
-agent := agents.NewBaseAgent("chat-agent", memory, tools, chain)
-
-// 运行Agent
-ctx := context.Background()
-response, err := agent.Run(ctx, "你好，请帮我计算2+2")
-if err != nil {
-    log.Fatal(err)
-}
-fmt.Println(response)
-```
-
-### 使用预定义的Agent
-
-```go
-import "agents/agents"
-
-// 创建Agent管理器
-manager := agents.CreateDefaultAgents()
-
-// 运行聊天Agent
-response, err := manager.RunAgent(ctx, "聊天助手", "你好")
-
-// 运行数学Agent
-response, err := manager.RunAgent(ctx, "数学助手", "计算5*3")
-
-// 运行天气Agent
-response, err := manager.RunAgent(ctx, "天气助手", "北京天气如何？")
-
-// 运行ReAct Agent
-response, err := manager.RunAgent(ctx, "ReAct助手", "请计算2+3的结果，然后查询北京的天气")
-```
+## 💻 开发指南
 
 ### 创建自定义工具
 
 ```go
 type CustomTool struct {
-    *agents.BaseTool
+    *tools.BaseTool
 }
 
 func NewCustomTool() *CustomTool {
@@ -213,110 +216,55 @@ func NewCustomTool() *CustomTool {
     }
 
     return &CustomTool{
-        BaseTool: agents.NewBaseTool("custom", "自定义工具", schema),
+        BaseTool: tools.NewBaseTool("custom", "自定义工具", schema),
     }
 }
 
-func (t *CustomTool) Execute(ctx context.Context, input agents.ToolInput) (agents.ToolOutput, error) {
+func (t *CustomTool) Execute(ctx context.Context, input tools.ToolInput) (tools.ToolOutput, error) {
     param := input.Args["param"].(string)
     
     // 实现工具逻辑
     result := fmt.Sprintf("处理参数: %s", param)
     
-	return agents.ToolOutput{
-		Content: result,
-		Data: map[string]interface{}{
-			"param": param,
-			"result": result,
-		},
-	}, nil
+    return tools.ToolOutput{
+        Content: result,
+        Data: map[string]interface{}{
+            "param": param,
+            "result": result,
+        },
+    }, nil
 }
 ```
 
-### 使用ReAct Agent
+### 创建自定义Agent
 
 ```go
-import "agents/agents"
+func NewCustomAgent(name string) *core.BaseAgent {
+    // 创建记忆管理器
+    memory := memory.NewConversationBufferMemory(20)
 
-// 创建ReAct Agent
-reactAgent := agents.NewReActAgent("my-react-agent")
+    // 创建工具
+    tools := []core.Tool{
+        tools.NewCalculatorTool(),
+        tools.NewWeatherTool(),
+    }
 
-// 运行复杂任务
-ctx := context.Background()
-response, err := reactAgent.Run(ctx, "请计算10*5的结果，然后查询上海的天气，最后告诉我两个结果")
+    // 创建LLM
+    factory := &llm.LLMFactory{}
+    llmInstance := factory.CreateSimpleLLM()
 
-// ReAct Agent会自动：
-// 1. 思考需要计算10*5
-// 2. 使用calculator工具计算
-// 3. 观察计算结果
-// 4. 思考需要查询上海天气
-// 5. 使用weather工具查询
-// 6. 观察天气结果
-// 7. 思考并给出最终答案
+    // 创建链
+    chain := chains.NewLLMChain("custom-chain", prompt, llmInstance, tools)
 
-if err != nil {
-    log.Fatal(err)
-}
-fmt.Println(response)
-
-// 高级用法：自定义ReAct提示模板
-tools := []agents.Tool{
-    agents.NewCalculatorTool(),
-    agents.NewWeatherTool(),
-}
-
-// 创建ReAct提示模板
-reactPrompt := agents.NewReActPromptTemplate(tools)
-
-// 设置最大步骤数
-reactPrompt.SetMaxSteps(8)
-
-// 手动添加步骤（可选）
-reactPrompt.AddStep("thought", "开始分析用户需求")
-
-// 创建自定义ReAct Agent
-customAgent := &agents.ReActAgent{
-    BaseAgent: agents.NewBaseAgent("custom-react", memory, tools, chain),
+    return core.NewBaseAgent(name, memory, tools, chain)
 }
 ```
 
-## Agent类型
-
-### 聊天Agent
-通用对话Agent，支持多轮对话和工具调用。
-
-### 数学Agent
-专门处理数学问题的Agent，内置计算器工具。
-
-### 天气Agent
-专门查询天气信息的Agent，内置天气工具。
-
-### 多步骤Agent
-支持多步骤任务处理的Agent，使用顺序链执行复杂任务。
-
-### 条件Agent
-根据用户输入条件选择不同处理链的Agent。
-
-### ReAct Agent
-基于ReAct（Reasoning and Acting）模式的智能Agent，能够通过思考、行动和观察的循环来解决问题。ReAct Agent会：
-1. **思考（Thought）**: 分析当前情况和需要采取的行动
-2. **行动（Action）**: 选择合适的工具并执行
-3. **观察（Observation）**: 分析工具执行结果
-4. **重复**: 根据观察结果继续思考，直到得出最终答案
-
-**动态Prompt更新**: ReAct Agent支持将大模型的思考过程动态更新到prompt中，实现真正的ReAct循环。每次LLM响应后，系统会：
-- 解析响应中的Thought、Action、Observation等步骤
-- 将步骤添加到prompt模板的历史中
-- 在下一轮调用时包含完整的思考历史
-- 支持最大步骤数限制，防止无限循环
-
-## 扩展指南
-
-### 添加新的LLM实现
+### 扩展LLM支持
 
 ```go
 type CustomLLM struct {
-    *agents.BaseLLM
+    *llm.BaseLLM
 }
 
 func (l *CustomLLM) Generate(ctx context.Context, prompt string) (string, error) {
@@ -325,75 +273,100 @@ func (l *CustomLLM) Generate(ctx context.Context, prompt string) (string, error)
 }
 ```
 
-### 添加新的记忆类型
+## 🧪 测试
 
-```go
-type CustomMemory struct {
-    // 自定义记忆实现
-}
-
-func (m *CustomMemory) AddMessage(message agents.Message) error {
-    // 实现自定义记忆逻辑
-    return nil
-}
-```
-
-### 添加新的链类型
-
-```go
-type CustomChain struct {
-    name string
-}
-
-func (c *CustomChain) Process(ctx context.Context, messages []agents.Message, tools []agents.Tool) (string, error) {
-    // 实现自定义链逻辑
-    return "自定义链响应", nil
-}
-```
-
-## 测试
-
-运行所有测试：
+项目包含完整的测试套件：
 
 ```bash
+# 运行所有测试
 go test ./...
+
+# 运行特定包的测试
+go test ./core -v
+go test ./tools -v
+go test ./memory -v
+
+# 运行测试并显示覆盖率
+go test ./... -cover
 ```
 
-运行特定包的测试：
+## 📊 性能特性
 
-```bash
-go test ./agent_test.go
-go test ./memory_test.go
-go test ./tool_test.go
+- **并发安全**: 使用sync.RWMutex保护共享状态
+- **内存管理**: 支持最大消息数量限制，防止内存泄漏
+- **错误处理**: 完善的错误处理和恢复机制
+- **可扩展性**: 模块化设计，易于扩展新功能
+
+## 🔧 配置选项
+
+### 日志配置
+
+```go
+// 设置日志级别
+logger.CommonConfigInstance.LogLevel = logger.LogLevelDebug
+
+// 配置日志输出
+logger.CommonConfigInstance.Output = logger.OutputConsole
 ```
 
-## 贡献
+### 记忆配置
 
-欢迎贡献代码！请遵循以下步骤：
+```go
+// 创建不同大小的记忆缓冲区
+memory := memory.NewConversationBufferMemory(50) // 最多保存50条消息
+```
 
-1. Fork项目
-2. 创建特性分支
-3. 提交更改
-4. 推送到分支
-5. 创建Pull Request
+## 🤝 贡献指南
 
-## 许可证
+我们欢迎社区贡献！请遵循以下步骤：
 
-MIT License
+1. **Fork项目** - 点击右上角的Fork按钮
+2. **创建分支** - `git checkout -b feature/amazing-feature`
+3. **提交更改** - `git commit -m 'Add amazing feature'`
+4. **推送分支** - `git push origin feature/amazing-feature`
+5. **创建PR** - 在GitHub上创建Pull Request
 
-## 未来计划
+### 开发规范
 
-- [ ] 支持更多LLM提供商
+- 遵循Go语言标准格式
+- 添加适当的注释和文档
+- 为新功能编写测试
+- 确保所有测试通过
+
+## 📄 许可证
+
+本项目采用 MIT 许可证 - 查看 [LICENSE](LICENSE) 文件了解详情。
+
+## 🗺️ 路线图
+
+### 即将推出
+- [ ] 支持更多LLM提供商（OpenAI、Claude等）
 - [ ] 添加向量数据库支持
 - [ ] 实现Agent之间的通信
-- [ ] 添加可视化界面
+- [ ] 添加Web界面
 - [ ] 支持插件系统
-- [ ] 添加性能监控
-- [ ] 支持分布式部署
 
-## 参考
+### 长期计划
+- [ ] 分布式Agent部署
+- [ ] 性能监控和指标
+- [ ] 多语言支持
+- [ ] 云端部署支持
 
-本框架受到以下项目启发：
-- [LangChain](https://github.com/langchain-ai/langchain)
-- [AutoGPT](https://github.com/Significant-Gravitas/AutoGPT)
-- [LangGraph](https://github.com/langchain-ai/langgraph)
+## 🙏 致谢
+
+本项目受到以下优秀项目的启发：
+- [LangChain](https://github.com/langchain-ai/langchain) - Python AI应用开发框架
+- [AutoGPT](https://github.com/Significant-Gravitas/AutoGPT) - 自主AI Agent
+- [LangGraph](https://github.com/langchain-ai/langgraph) - 多Agent工作流
+
+## 📞 支持
+
+如果您遇到问题或有建议，请：
+
+1. 查看 [Issues](https://github.com/your-repo/issues) 页面
+2. 创建新的Issue描述问题
+3. 参与讨论和贡献代码
+
+---
+
+**让AI Agent开发变得简单而强大！** 🚀

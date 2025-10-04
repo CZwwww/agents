@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"agents/core"
-	"agents/prompts"
+	"github.com/CZwwww/agents/core"
+	"github.com/CZwwww/agents/prompts"
 )
 
 // MockLLM 模拟LLM实现（用于测试）

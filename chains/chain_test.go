@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"agents/core"
-	"agents/prompts"
+	"github.com/CZwwww/agents/core"
+	"github.com/CZwwww/agents/prompts"
 )
 
 func TestLLMChain(t *testing.T) {

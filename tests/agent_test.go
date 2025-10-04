@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"agents/core"
-	"agents/memory"
+	"github.com/CZwwww/agents/core"
+	"github.com/CZwwww/agents/memory"
 )
 
 func TestBaseAgent(t *testing.T) {

@@ -6,8 +6,8 @@ import (
 	"regexp"
 	"strings"
 
-	"agents/core"
-	"agents/prompts"
+	"github.com/CZwwww/agents/core"
+	"github.com/CZwwww/agents/prompts"
 )
 
 // Chain 链式处理器接口

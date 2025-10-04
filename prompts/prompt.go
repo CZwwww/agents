@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"agents/core"
+	"github.com/CZwwww/agents/core"
 )
 
 // PromptTemplate 提示模板接口

@@ -4,7 +4,7 @@ import (
 	"strings"
 	"sync"
 
-	"agents/core"
+	"github.com/CZwwww/agents/core"
 )
 
 // Memory 记忆接口

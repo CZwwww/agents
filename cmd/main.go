@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"agents/examples"
-	"agents/logger"
+	"github.com/CZwwww/agents/examples"
+	"github.com/CZwwww/agents/logger"
 )
 
 func main() {

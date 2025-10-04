@@ -7,12 +7,14 @@ import (
 	"regexp"
 	"strings"
 
-	"agents/chains"
-	"agents/core"
-	"agents/llm"
-	"agents/memory"
-	"agents/prompts"
-	"agents/tools"
+	"github.com/CZwwww/agents/llm"
+	"github.com/CZwwww/agents/memory"
+	"github.com/CZwwww/agents/prompts"
+	"github.com/CZwwww/agents/tools"
+
+	"github.com/CZwwww/agents/core"
+
+	"github.com/CZwwww/agents/chains"
 )
 
 // ToolAdapter 工具适配器，将tools.Tool适配为core.Tool

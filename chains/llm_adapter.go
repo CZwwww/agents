@@ -1,8 +1,9 @@
 package chains
 
 import (
-	_llm "agents/llm"
 	"context"
+
+	_llm "github.com/CZwwww/agents/llm"
 )
 
 // LLMAdapter LLM适配器，用于桥接外部LLM实现
